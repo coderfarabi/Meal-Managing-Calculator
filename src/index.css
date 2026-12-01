@@ -45,6 +45,9 @@ input:focus, select:focus {
 .go-top { bottom: 80px; }
 .go-bottom { bottom: 20px; }
 
+/* Hidden in normal view, shown only in the printed full report */
+.print-only { display: none !important; }
+
 @media print {
     @page {
         size: A4 portrait;
@@ -52,6 +55,17 @@ input:focus, select:focus {
     }
 
     .no-print { display: none !important; }
+
+    body:not(.print-ledger) .print-only { display: table-cell !important; }
+
+    /* Full report column widths: SL : Meals : Deposit : Cost : Balance : Sign = 1:2:3:3:3:2 */
+    body:not(.print-ledger) #data-table-container table { table-layout: fixed !important; }
+    body:not(.print-ledger) #data-table-container th:nth-child(1) { width: 7.1429% !important; }
+    body:not(.print-ledger) #data-table-container th:nth-child(2) { width: 14.2857% !important; }
+    body:not(.print-ledger) #data-table-container th:nth-child(3) { width: 21.4286% !important; }
+    body:not(.print-ledger) #data-table-container th:nth-child(4) { width: 21.4286% !important; }
+    body:not(.print-ledger) #data-table-container th:nth-child(5) { width: 21.4286% !important; }
+    body:not(.print-ledger) #data-table-container th:nth-child(6) { width: 14.2857% !important; }
 
     html, body {
         margin: 0 !important;
@@ -123,6 +137,22 @@ input:focus, select:focus {
         padding: 0 !important;
         height: auto !important;
         font-size: 7pt !important;
+    }
+
+    /* Full report: give every member row more vertical height */
+    body:not(.print-ledger) #data-table-container tbody tr {
+        height: 6mm !important;
+    }
+
+    body:not(.print-ledger) #data-table-container tbody td {
+        padding: 2px 3px !important;
+        vertical-align: middle !important;
+    }
+
+    body:not(.print-ledger) #data-table-container tbody td input {
+        height: 100% !important;
+        min-height: 5mm !important;
+        padding: 1px 0 !important;
     }
 
     table {

@@ -18,6 +18,7 @@ export default function DataTable({ rows, updateData, totals, trimTrailingEmpty 
             <th className="p-4 text-xs font-black uppercase tracking-widest text-center">Deposit</th>
             <th className="p-4 text-xs font-black uppercase tracking-widest text-center hide-on-ledger">Cost</th>
             <th className="p-4 text-xs font-black uppercase tracking-widest text-center hide-on-ledger">Balance</th>
+            <th className="p-4 text-xs font-black uppercase tracking-widest text-center print-only">Sign</th>
           </tr>
         </thead>
         <tbody id="member-body" className="divide-y divide-slate-100">
@@ -32,6 +33,7 @@ export default function DataTable({ rows, updateData, totals, trimTrailingEmpty 
               </td>
               <td className="p-3 text-center text-slate-500 font-medium text-sm hide-on-ledger bg-slate-50/50">{m.cost.toFixed(2)}</td>
               <td className={`p-3 text-center font-black text-sm hide-on-ledger ${m.balance < -0.1 ? 'text-red-600' : 'text-slate-800'}`}>{Math.round(m.balance)}</td>
+              <td className="print-only"></td>
             </tr>
           ))}
         </tbody>
@@ -42,6 +44,7 @@ export default function DataTable({ rows, updateData, totals, trimTrailingEmpty 
             <td className="p-4 text-center">{totals.totalD.toFixed(2)}</td>
             <td className="p-4 text-center hide-on-ledger">{totals.totalE.toFixed(2)}</td>
             <td className="p-4 text-center hide-on-ledger">{totals.totalS.toFixed(2)}</td>
+            <td className="p-4 print-only"></td>
           </tr>
         </tfoot>
       </table>
