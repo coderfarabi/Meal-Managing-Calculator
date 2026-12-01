@@ -38,11 +38,11 @@ export default function SummaryCards({
         <div id="display-mr" className="text-2xl font-black text-white">{mealRate.toFixed(4)}</div>
       </div>
       <div className="bg-slate-900 p-5 rounded-2xl shadow-sm no-print">
-        <p className="text-[11px] font-black text-slate-400 uppercase tracking-wider mb-1">Cash in Hand</p>
+        <p className="text-[11px] font-black text-slate-400 uppercase tracking-wider mb-1">Current Cash Balance</p>
         <div id="display-cash-hand" className="text-2xl font-black text-white">{cashInHand.toFixed(2)}</div>
       </div>
       <div className="bg-emerald-600 p-5 rounded-2xl shadow-lg no-print">
-        <p className="text-[11px] font-black text-emerald-200 uppercase tracking-wider mb-1">Total Refund</p>
+        <p className="text-[11px] font-black text-emerald-200 uppercase tracking-wider mb-1">Net Payable / Receivable</p>
         <div id="display-return" className="text-2xl font-black text-white">{totalRefund.toFixed(2)}</div>
       </div>
     </div>
